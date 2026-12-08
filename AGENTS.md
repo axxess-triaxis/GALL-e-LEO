@@ -18,8 +18,8 @@ Triaxis Ventures' entry to GOSIM's Agent Observer hackathon. The starter kit (`c
 ## Commands
 
 ```bash
-./run_baseline.sh       # .bat on Windows, .command on macOS
-./run_demo_week.sh      # quick end-to-end look
+bash run_baseline.sh    # .bat on Windows, .command on macOS; the .sh files are not executable in git
+bash run_demo_week.sh   # quick end-to-end look
 pip install -r agent/requirements.txt
 ```
 
