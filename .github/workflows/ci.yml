@@ -1,0 +1,21 @@
+name: CI
+
+# Runs the repository's own checks on every pull request. Before this, the tests only ran by hand.
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # The suite's shared Python CI: hash-locked wheels-only install, then pytest.
+  pytest:
+    uses: axxess-triaxis/axxess-workflows/.github/workflows/python-ci.yml@v1.0.0
+    with:
+      pytest-args: "-q tests"

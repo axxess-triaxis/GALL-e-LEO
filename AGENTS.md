@@ -25,11 +25,11 @@ pip install -r agent/requirements.txt
 
 ## CI
 
-CodeQL only. Validate a strategy by running the local runner on a public scenario; it reproduces the platform's `score_report.json`.
+`ci.yml` runs `tests/` (strategy unit tests and a demo-week run of each agent) on every pull request and on `master`; CodeQL also runs. Validate a strategy by running the local runner on a public scenario; it reproduces the platform's `score_report.json`.
 
 ## Rules
 
-- Do not modify upstream starter-kit files (`challenge/`, runners, scorer); change only `agent*/` strategies, `scripts/` and `docs/`.
+- Do not modify upstream starter-kit files (`challenge/`, runners, scorer); change only `agent*/` strategies, `tests/`, `scripts/` and `docs/`.
 - Record every strategy change and its score in `docs/EXPERIMENTS.md`.
 - The competition window has closed; treat this repo as an archive unless told otherwise.
 - Never commit secrets, tokens or `.env` files; document new variables by name only.
